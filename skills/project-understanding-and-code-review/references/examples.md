@@ -2,6 +2,12 @@
 
 These scenarios use illustrative data. Check the real project's code and evidence before making equivalent claims in a review.
 
+## Review a first commit
+
+A new parser library's README describes `parse("")` as returning an empty list. While the library is still a proposal, use that call to explain the intended interface. Once the first implementation lands, run the example through the package's public API.
+
+Another repository starts with an existing Rust CLI that writes reports and a Python library that reads them. The format guide says report IDs are strings, and a report from the previous release contains the ID `"007"`. To review a reader change, load that report through the public Python API and check that the ID keeps its leading zeros. If the writer also changes, read a newly generated report the same way.
+
 ## Explain the actual path
 
 A user asks whether a deployment uses a new configuration file.
