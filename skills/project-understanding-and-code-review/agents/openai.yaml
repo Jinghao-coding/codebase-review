@@ -1,4 +1,4 @@
 interface:
-  display_name: "Project Understanding and Code Review"
-  short_description: "Understand codebases and write clear, grounded reviews"
+  display_name: "Codebase Review"
+  short_description: "Trace features and review code changes"
   default_prompt: "Use $project-understanding-and-code-review to trace how this feature works and explain any issues in plain language."

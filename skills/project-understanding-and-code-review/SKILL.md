@@ -3,7 +3,7 @@ name: project-understanding-and-code-review
 description: Understand unfamiliar software projects, trace features through real entry points, and review code changes for correctness, necessary safeguards, and redundant logic. Use for codebase walkthroughs, bug analysis, pull request reviews, focused design discussions, and drafting findings in plain English or Chinese.
 ---
 
-# Project Understanding and Code Review
+# Codebase Review
 
 Answer the question at hand in terms the reader can use. Keep the project's names for its components, commands, fields, and states. Match the user's requested depth and tell them what the evidence shows.
 

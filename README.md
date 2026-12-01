@@ -1,37 +1,32 @@
-# Project Understanding and Code Review
+# Codebase Review
 
 [简体中文](README.zh-CN.md)
 
-A Codex skill for reading unfamiliar codebases, following how features work, and reviewing changes against real behavior. It collects the context a review needs and writes findings that a developer can understand and act on.
+A Codex skill for understanding unfamiliar code and reviewing changes. Ask it to trace a feature from the UI, CLI, or API to its result, or to review a pull request using the affected callers, configuration, and tests.
 
-## Install in Codex
+## Install
 
-Use this request in Codex.
+Paste this into Codex.
 
-> Use $skill-installer to install https://github.com/Jinghao-coding/project-understanding-and-code-review/tree/main/skills/project-understanding-and-code-review
+```text
+Use $skill-installer to install https://github.com/Jinghao-coding/codebase-review/tree/main/skills/project-understanding-and-code-review
+```
 
-For a manual install, copy the [skill directory](skills/project-understanding-and-code-review) into your configured skills directory. Keep its `references` folder with `SKILL.md`.
+Restart Codex after installation. Select **Codebase Review** from the skill picker or type `$project-understanding-and-code-review`.
 
-## Use it
+## Try it
 
-- `$project-understanding-and-code-review Explain what happens from clicking Export to seeing the finished file.`
-- `$project-understanding-and-code-review Review this change. Trace the real callers and check what happens when an operation only partly succeeds.`
-- `$project-understanding-and-code-review 帮我理解这段代码。用中文写评审意见，先给我看原文。`
+- **Understand a feature.** “When I click Export, what generates the file and how does the page know it is ready?”
+- **Review a change.** “Review this PR. If the server writes to the database and the client times out, can a retry repeat the write?”
 
-The skill follows a real entry point through its callers, configuration, data, and result. For reviews, it checks what the change breaks, which safeguards the project needs, and whether tests exercise the affected path. HERO is on by default for technical reviews. Use `HERO: off` to suspend it for the current task or `HERO: on` to resume it.
+The skill uses English by default. Ask for Chinese when you want Chinese explanations or review comments. [Chinese review examples](skills/project-understanding-and-code-review/references/writing-in-chinese.md)
 
-English is the default. The skill can also write in natural Chinese and match the language and terms used by the target project.
+## Example review comment
 
-## A review comment
+> The worker marks the export complete before deleting the temporary file. If deletion fails, the next attempt skips the completed export and leaves the file on disk. Let the cleanup step retry even after the export is marked complete.
 
-> The worker marks the export complete before it deletes the temporary file. If deletion fails, the retry sees the completed status and returns. The file stays on disk.
+## Review approach
 
-## References
+HERO is on by default. It asks whether a safeguard addresses a failure the project can encounter, whether a test would catch it, and whether a new branch or helper serves a real caller. Use `HERO: off` to skip those checks for the current task. [HERO Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense/blob/main/RULES.md)
 
-- [Review guides](skills/project-understanding-and-code-review/references/review-guides.md) cover tests, permissions, recovery, and language-specific checks.
-- [Examples](skills/project-understanding-and-code-review/references/examples.md) show how to explain a feature and write a finding.
-- [中文评审写法](skills/project-understanding-and-code-review/references/writing-in-chinese.md) covers sentence structure, word choice, and examples.
-
-## License and credits
-
-Available under the [Apache License 2.0](LICENSE). The skill adapts the four review categories from [HERO Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense/blob/main/RULES.md). The review guide links to additional sources.
+[Review guide](skills/project-understanding-and-code-review/references/review-guides.md) · [More examples](skills/project-understanding-and-code-review/references/examples.md) · [Apache-2.0 license](LICENSE)

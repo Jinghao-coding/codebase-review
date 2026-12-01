@@ -1,31 +1,32 @@
-# 项目理解与代码审查
+# 代码审查
 
 [English](README.md)
 
-这个 Codex skill 用来读懂陌生项目、追踪功能是怎么跑的，以及审查代码改动。它会主动查调用方、接口、配置和测试，再用项目里的术语讲清问题。
+一个用来读懂陌生代码、审查 PR 的 Codex 技能。它可以从页面、命令行或 API 入口追到执行结果，也可以结合调用方、配置和测试，查清一处改动会影响谁。
 
 ## 安装
 
-在 Codex 中发出这条请求。
+在 Codex 中粘贴这条请求。
 
-> 用 $skill-installer 安装 https://github.com/Jinghao-coding/project-understanding-and-code-review/tree/main/skills/project-understanding-and-code-review
+```text
+用 $skill-installer 安装 https://github.com/Jinghao-coding/codebase-review/tree/main/skills/project-understanding-and-code-review
+```
 
-也可以把[技能目录](skills/project-understanding-and-code-review)复制到本机配置的 skills 目录。`SKILL.md` 和 `references` 放在一起。
+安装后重启 Codex。在技能列表中选择 **Codebase Review**，或输入 `$project-understanding-and-code-review`。
 
-## 使用
+## 试试看
 
-- `$project-understanding-and-code-review 用一个具体例子讲清楚这个功能，从入口一直讲到结果。`
-- `$project-understanding-and-code-review 审一下这个改动，查清失败后用户会看到什么。`
-- `$project-understanding-and-code-review 用中文写这几条行内评论，先给我审阅。`
+- **读懂功能。**「我点了导出之后，哪里会生成文件？页面怎么知道文件可以下载了？」
+- **审查改动。**「请审一下这个 PR。后端已经写入成功，客户端等响应时超时了。客户端重试会写入两次吗？」
 
-评审会区分本次改动引入的问题、原有问题和还需确认的条件。HERO 在技术评审中默认开启，用来判断校验、兼容分支和测试是否解决了实际问题。用 `HERO: off` 暂停当轮的 HERO 检查，用 `HERO: on` 恢复。
+技能默认用英文。需要中文解释或评审意见时，可以直接用中文提出要求。[中文评审示例](skills/project-understanding-and-code-review/references/writing-in-chinese.md)
 
-技能正文以英文为主。[中文评审写法](skills/project-understanding-and-code-review/references/writing-in-chinese.md)包含中文句式、术语和示例。
+## 评审意见示例
 
-## 评论示例
+> 后台任务先把导出标为「完成」，再删除临时文件。如果删除失败，下一次重试会跳过已完成的导出，临时文件就会留在磁盘上。可以让清理步骤在导出完成后仍然能重试。
 
-> 后端已经保存了订阅，客户端等待响应时超时了。客户端重试同一个请求时，后端会再创建一条订阅吗？
+## 评审方法
 
-## 许可证
+HERO 默认开启。它会核对新增校验能否处理项目实际会遇到的问题、测试能否发现这些问题，也会检查新增分支和封装是否有实际用途。本次任务需要跳过 HERO 时，可以输入 `HERO: off`。[HERO Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense/blob/main/RULES.md)
 
-采用 [Apache License 2.0](LICENSE)。HERO 部分参考了 [HERO Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense/blob/main/RULES.md) 的规则。
+[评审指南](skills/project-understanding-and-code-review/references/review-guides.md) · [更多示例](skills/project-understanding-and-code-review/references/examples.md) · [Apache-2.0 许可证](LICENSE)
